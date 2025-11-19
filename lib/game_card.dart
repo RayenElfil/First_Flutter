@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'game_model.dart';
+import 'game_details.dart';
 
 class GameCard extends StatelessWidget {
   final Game game;
@@ -11,32 +12,66 @@ class GameCard extends StatelessWidget {
     return Card(
       elevation: 2.0,
       margin: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
-      child: Container(
-        decoration: const BoxDecoration(color: Colors.white),
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
 
-          // 1. Image à Gauche (Leading)
-          leading: Container(
-            width: 70,
-            height: 100,
-            //
-            // Le chemin d'accès "assets/..." nécessite de configurer les assets (voir Étape 2.4)
-            child: Image.asset(game.imagePath, fit: BoxFit.cover),
-          ),
+      child: InkWell( // <--- AJOUT : Rend la carte cliquable
+        onTap: () {
+          // Navigation vers la page de détails
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => GameDetails(game: game),
+            ),
+          );
+        },
 
-          // 2. Titre et Prix (Title)
-          title: Text(
-            game.name,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16.0),
-          ),
-          subtitle: Text(
-            "${game.price} TND",
-            style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
-          ),
+        child: Container(
+          decoration: const BoxDecoration(color: Colors.white),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0), // Un peu d'espace autour de tout
+            child: Row(
 
-          // 3. Flèche ou autre à Droite (Trailing) - Non nécessaire pour l'instant
-          // trailing: const Icon(Icons.keyboard_arrow_right, color: Colors.grey, size: 30.0),
+              children: [
+                // 1. Image à Gauche (Leading)
+                SizedBox(
+                  width: 150, // On force une largeur plus grande (environ 40% de l'écran)
+                  height: 100, // Hauteur fixe pour uniformiser les cartes
+                  child: Image.asset(
+                    game.imagePath,
+                    fit: BoxFit.cover, // L'image remplit tout l'espace sans se déformer
+                  ),
+                ),
+
+                const SizedBox(width: 15),
+                // 2. Titre et Prix (Title)
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start, // Aligner à gauche
+                    children: [
+                      // Nom du jeu
+                      Text(
+                        game.name,
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.normal, // Police normale comme sur la photo
+                        ),
+                      ),
+
+                      const SizedBox(height: 5), // Espace vertical
+                      // Prix en gros
+                      Text(
+                        "${game.price} TND",
+                        style: const TextStyle(
+                          fontSize: 26.0, // Taille beaucoup plus grande
+                          fontWeight: FontWeight.bold, // En gras
+                          color: Colors.black, // Noir (pas rouge comme avant)
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
