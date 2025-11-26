@@ -1,51 +1,58 @@
 import 'package:flutter/material.dart';
 import 'game_model.dart';
 
-class GameDetails extends StatelessWidget {
+class GameDetails extends StatefulWidget {
   final Game game;
 
   const GameDetails({required this.game, super.key});
 
   @override
+  State<GameDetails> createState() => _GameDetailsState();
+}
+
+class _GameDetailsState extends State<GameDetails> {
+  // La variable d'état (State)
+  int stock = 3000;
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // La barre bleue en haut avec le nom du jeu
       appBar: AppBar(
-        title: Text(game.name),
+        title: Text(widget.game.name),
         backgroundColor: Colors.blue,
-        foregroundColor: Colors.white, // Texte en blanc
+        foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20.0), // Marge autour de tout l'écran
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // 1. La grande image
+            // Image
             Container(
               height: 200,
-              width: double.infinity, // Prend toute la largeur
-              decoration: BoxDecoration(
+              width: double.infinity,
+              decoration: const BoxDecoration(
                 boxShadow: [
                   BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 5))
                 ],
               ),
-              child: Image.asset(game.imagePath, fit: BoxFit.cover),
+              child: Image.asset(widget.game.imagePath, fit: BoxFit.cover),
             ),
 
-            const SizedBox(height: 20), // Espace
+            const SizedBox(height: 20),
 
-            // 2. Le texte "Lorem ipsum"
+            // Description
             const Text(
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
               style: TextStyle(fontSize: 16.0, color: Colors.black54),
               textAlign: TextAlign.justify,
             ),
 
-            const SizedBox(height: 30), // Espace
+            const SizedBox(height: 30),
 
-            // 3. Le prix
+            // Prix
             Text(
-              "${game.price} TND",
+              "${widget.game.price} TND",
               style: const TextStyle(
                 fontSize: 35.0,
                 fontWeight: FontWeight.bold,
@@ -53,30 +60,38 @@ class GameDetails extends StatelessWidget {
               ),
             ),
 
-            const Spacer(), // Pousse le bouton vers le bas (ou ajoute un espace fixe)
+            // Affichage du Stock
+            Text(
+              "Exemplaires disponibles : $stock",
+              style: const TextStyle(
+                  fontSize: 14.0,
+                  color: Colors.grey,
+                  fontWeight: FontWeight.bold
+              ),
+            ),
 
-            // 4. Le bouton Acheter
+            const Spacer(),
+
+            // Bouton Acheter
             SizedBox(
-              width: 200, // Largeur du bouton
+              width: 200,
               height: 50,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  // Action du bouton (ex: Ajouter au panier)
-                  print("Acheté !");
+                  setState(() {
+                    if (stock > 0) stock--;
+                  });
                 },
                 icon: const Icon(Icons.shopping_basket),
                 label: const Text("Acheter", style: TextStyle(fontSize: 20)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue, // Couleur bleue
-                  foregroundColor: Colors.white, // Texte blanc
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5), // Bords légèrement arrondis
-                  ),
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
                 ),
               ),
             ),
-
-            const SizedBox(height: 20), // Marge en bas
+            const SizedBox(height: 20),
           ],
         ),
       ),
