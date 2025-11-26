@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 import 'game_model.dart';
 import 'game_card.dart';
+import 'signup_page.dart';
 
 void main() {
   runApp(const GStoreApp());
@@ -14,7 +14,8 @@ class GStoreApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'G-Store ESPRIT',
-      home: Scaffold(
+      home: const SignupPage()
+      /*Scaffold(
         appBar: AppBar(
           title: const Text('G-Store ESPRIT'),
           backgroundColor: Colors.blue, // Couleur de barre
@@ -25,7 +26,7 @@ class GStoreApp extends StatelessWidget {
             return GameCard(game: gameList[index]);
           },
         ),
-      ),
+      ), */
     );
   }
 }
