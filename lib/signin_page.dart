@@ -2,8 +2,20 @@ import 'package:flutter/material.dart';
 import 'signup_page.dart';
 import 'library_page.dart';
 
-class SigninPage extends StatelessWidget {
+class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
+
+  @override
+  State<SigninPage> createState() => _SigninPageState();
+}
+
+class _SigninPageState extends State<SigninPage> {
+  // 1. La clé du formulaire
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  // (Optionnel) Contrôleurs si tu veux récupérer le texte plus tard
+  final TextEditingController _usernameCtrl = TextEditingController();
+  final TextEditingController _passwordCtrl = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -13,93 +25,114 @@ class SigninPage extends StatelessWidget {
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
-
-      body: ListView(
-        padding: const EdgeInsets.all(20.0),
-        children: [
-          // Image du haut
-          SizedBox(
-            height: 150,
-            width: double.infinity,
-            child: Image.asset("assets/images/minecraft.jpg", fit: BoxFit.cover),
-          ),
-
-          const SizedBox(height: 40),
-
-          // Champs de texte
-          const TextField(
-            decoration: InputDecoration(
-              labelText: "Username",
-              border: OutlineInputBorder(),
+      // 2. On enveloppe le tout dans un Widget Form
+      body: Form(
+        key: _formKey, // On attache la clé ici
+        child: ListView(
+          padding: const EdgeInsets.all(20.0),
+          children: [
+            SizedBox(
+              height: 150,
+              width: double.infinity,
+              child: Image.asset("assets/images/minecraft.jpg", fit: BoxFit.cover),
             ),
-          ),
 
-          const SizedBox(height: 20),
+            const SizedBox(height: 40),
 
-          const TextField(
-            obscureText: true, // Mot de passe caché
-            decoration: InputDecoration(
-              labelText: "Mot de passe",
-              border: OutlineInputBorder(),
+            // Champ Username avec validation
+            TextFormField(
+              controller: _usernameCtrl,
+              decoration: const InputDecoration(
+                labelText: "Username",
+                border: OutlineInputBorder(),
+              ),
+              // Le validateur :
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Le username ne doit pas être vide";
+                }
+                return null;
+              },
             ),
-          ),
 
-          const SizedBox(height: 40),
+            const SizedBox(height: 20),
 
-          // Bouton SignIn
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const LibraryPage()),
-              );
-            },
-
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+            // Champ Mot de passe avec validation
+            TextFormField(
+              controller: _passwordCtrl,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: "Mot de passe",
+                border: OutlineInputBorder(),
+              ),
+              // Le validateur :
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Le mot de passe ne doit pas être vide";
+                }
+                return null;
+              },
             ),
-            child: const Text("S'authentifier", style: TextStyle(fontSize: 18)),
-          ),
 
-          const SizedBox(height: 15),
+            const SizedBox(height: 40),
 
-          // Bouton SignUp
-          ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const SignupPage()),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+            // Bouton S'authentifier
+            ElevatedButton(
+              onPressed: () {
+                // 3. On vérifie si le formulaire est valide avant de passer
+                if (_formKey.currentState!.validate()) {
+                  // Si c'est bon, on change de page
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => const LibraryPage()),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              ),
+              child: const Text("S'authentifier", style: TextStyle(fontSize: 18)),
             ),
-            child: const Text("Créer un compte", style: TextStyle(fontSize: 18)),
-          ),
 
-          const SizedBox(height: 20),
+            const SizedBox(height: 15),
 
-          // Lien mot de passe oublié
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text("Mot de passe oublié ? "),
-              GestureDetector(
-                onTap: () { print("Mot de passe oublié cliqué"); },
-                child: const Text(
-                  "Cliquez ici",
-                  style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
-                ),
-              )
-            ],
-          )
-        ],
+            // Bouton Créer un compte (Pas de validation nécessaire ici)
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SignupPage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+              ),
+              child: const Text("Créer un compte", style: TextStyle(fontSize: 18)),
+            ),
+
+            const SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text("Mot de passe oublié ? "),
+                GestureDetector(
+                  onTap: () {},
+                  child: const Text(
+                    "Cliquez ici",
+                    style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+                  ),
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

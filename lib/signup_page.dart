@@ -1,93 +1,204 @@
 import 'package:flutter/material.dart';
 
-class SignupPage extends StatelessWidget {
+class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
+
+  @override
+  State<SignupPage> createState() => _SignupPageState();
+}
+
+class _SignupPageState extends State<SignupPage> {
+  // 1. La Clé globale qui permet de valider le formulaire
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  // 2. Les Contrôleurs pour récupérer le texte saisi
+  final TextEditingController _usernameCtrl = TextEditingController();
+  final TextEditingController _emailCtrl = TextEditingController();
+  final TextEditingController _passwordCtrl = TextEditingController();
+  final TextEditingController _yearCtrl = TextEditingController();
+  final TextEditingController _addressCtrl = TextEditingController();
+
+  // Fonction pour nettoyer les contrôleurs quand la page est fermée (Bonne pratique)
+  @override
+  void dispose() {
+    _usernameCtrl.dispose();
+    _emailCtrl.dispose();
+    _passwordCtrl.dispose();
+    _yearCtrl.dispose();
+    _addressCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // La barre bleue en haut
       appBar: AppBar(
         title: const Text("Inscription"),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
-      // ListView permet de scroller si le clavier cache les champs
-      body: ListView(
-        padding: const EdgeInsets.all(20.0), // Marge tout autour
-        children: [
-          // 1. L'image du haut
-          SizedBox(
-            height: 150,
-            width: double.infinity,
-            child: Image.asset(
-              "assets/images/minecraft.jpg", // Vérifie que c'est le bon nom dans ton dossier assets
-              fit: BoxFit.cover,
+      body: Form( // <--- Le Widget FORM englobe tout
+        key: _formKey, // On lie la clé ici
+        child: ListView(
+          padding: const EdgeInsets.all(20.0),
+          children: [
+            SizedBox(
+              height: 150,
+              width: double.infinity,
+              child: Image.asset("assets/images/minecraft.jpg", fit: BoxFit.cover),
             ),
-          ),
+            const SizedBox(height: 30),
 
-          const SizedBox(height: 30), // Espace sous l'image
+            // --- CHAMPS DE TEXTE AVEC VALIDATION ---
 
-          // 2. Les champs de texte (J'ai créé une fonction en bas pour éviter de répéter le code)
-          _buildTextField("Username"),
-          const SizedBox(height: 15),
-          _buildTextField("Email"),
-          const SizedBox(height: 15),
-          _buildTextField("Mot de passe", isPassword: true),
-          const SizedBox(height: 15),
-          _buildTextField("Année de naissance", isNumber: true),
-          const SizedBox(height: 15),
-          _buildTextField("Adresse de facturation"),
-
-          const SizedBox(height: 30), // Espace avant les boutons
-
-          // 3. Les deux boutons côte à côte
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center, // Centrés
-            children: [
-              ElevatedButton(
-                onPressed: () {
-                  // Action S'inscrire
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                ),
-                child: const Text("S'inscrire"),
+            // Username
+            TextFormField(
+              controller: _usernameCtrl,
+              decoration: const InputDecoration(
+                labelText: "Username",
+                border: OutlineInputBorder(),
               ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Le username ne doit pas être vide";
+                }
+                if (value.length < 5) {
+                  return "Le username doit avoir au moins 5 caractères";
+                }
+                return null; // Null signifie "Pas d'erreur"
+              },
+            ),
+            const SizedBox(height: 15),
 
-              const SizedBox(width: 20), // Espace entre les boutons
-
-              ElevatedButton(
-                onPressed: () {
-                  // Action Annuler (Retour en arrière)
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                ),
-                child: const Text("Annuler"),
+            // Email
+            TextFormField(
+              controller: _emailCtrl,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(
+                labelText: "Email",
+                border: OutlineInputBorder(),
               ),
-            ],
-          )
-        ],
-      ),
-    );
-  }
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "L'adresse email ne doit pas être vide";
+                }
+                if (!value.contains("@")) {
+                  return "Ce n'est pas un email valide";
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 15),
 
-  // Fonction pour fabriquer un champ de texte stylisé rapidement
-  Widget _buildTextField(String label, {bool isPassword = false, bool isNumber = false}) {
-    return TextField(
-      obscureText: isPassword, // Cache le texte si c'est un mot de passe
-      keyboardType: isNumber ? TextInputType.number : TextInputType.text, // Clavier numérique pour l'année
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(), // Le cadre rectangulaire
+            // Mot de passe
+            TextFormField(
+              controller: _passwordCtrl,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: "Mot de passe",
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Le mot de passe ne doit pas être vide";
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 15),
+
+            // Année de naissance
+            TextFormField(
+              controller: _yearCtrl,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: "Année de naissance",
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "L'année de naissance ne doit pas être vide";
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 15),
+
+            // Adresse
+            TextFormField(
+              controller: _addressCtrl,
+              decoration: const InputDecoration(
+                labelText: "Adresse de facturation",
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "L'adresse ne doit pas être vide";
+                }
+                return null;
+              },
+            ),
+
+            const SizedBox(height: 30),
+
+            // --- BOUTONS ---
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    // 3. ON DÉCLENCHE LA VALIDATION ICI
+                    if (_formKey.currentState!.validate()) {
+                      // Si tout est valide, on affiche le popup (Slide 13)
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: const Text("Informations"),
+                            content: Text(
+                              "Username: ${_usernameCtrl.text}\n"
+                                  "Email: ${_emailCtrl.text}\n"
+                                  "Année: ${_yearCtrl.text}\n"
+                                  "Adresse: ${_addressCtrl.text}",
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text("Fermer"),
+                              )
+                            ],
+                          );
+                        },
+                      );
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                  ),
+                  child: const Text("S'inscrire"),
+                ),
+
+                const SizedBox(width: 20),
+
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context); // Retour
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                  ),
+                  child: const Text("Annuler"),
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
