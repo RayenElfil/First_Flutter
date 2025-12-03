@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'game_model.dart';
 import 'game_details.dart';
+import 'profile_page.dart';
+import 'my_cart_page.dart';
 
 class LibraryPage extends StatelessWidget {
   const LibraryPage({super.key});
@@ -12,6 +14,28 @@ class LibraryPage extends StatelessWidget {
         title: const Text("Ma bibliothèque"),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
+        actions: [
+
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const MyCartPage()),
+              );
+            },
+          ),
+
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfilePage()),
+              );
+            },
+          ),
+        ],
       ),
 
       body: GridView.builder(
@@ -19,9 +43,9 @@ class LibraryPage extends StatelessWidget {
         itemCount: gameList.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          childAspectRatio: 0.8, // Ratio largeur/hauteur des cartes
-          crossAxisSpacing: 10, // Espace horizontal entre les cartes
-          mainAxisSpacing: 10, // Espace vertical entre les cartes
+          childAspectRatio: 0.8,
+          crossAxisSpacing: 10,
+          mainAxisSpacing: 10,
         ),
         itemBuilder: (context, index) {
           final game = gameList[index];
@@ -59,7 +83,7 @@ class LibraryPage extends StatelessWidget {
                         Text(
                           game.name,
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                          overflow: TextOverflow.ellipsis, // Coupe le texte si trop long
+                          overflow: TextOverflow.ellipsis,
                         ),
                         Text(
                           "${game.price} TND",

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'signup_page.dart';
 import 'library_page.dart';
+import 'reset_password_page.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -10,10 +11,8 @@ class SigninPage extends StatefulWidget {
 }
 
 class _SigninPageState extends State<SigninPage> {
-  // 1. La clé du formulaire
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  // (Optionnel) Contrôleurs si tu veux récupérer le texte plus tard
   final TextEditingController _usernameCtrl = TextEditingController();
   final TextEditingController _passwordCtrl = TextEditingController();
 
@@ -25,9 +24,8 @@ class _SigninPageState extends State<SigninPage> {
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
-      // 2. On enveloppe le tout dans un Widget Form
       body: Form(
-        key: _formKey, // On attache la clé ici
+        key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(20.0),
           children: [
@@ -39,14 +37,12 @@ class _SigninPageState extends State<SigninPage> {
 
             const SizedBox(height: 40),
 
-            // Champ Username avec validation
             TextFormField(
               controller: _usernameCtrl,
               decoration: const InputDecoration(
                 labelText: "Username",
                 border: OutlineInputBorder(),
               ),
-              // Le validateur :
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Le username ne doit pas être vide";
@@ -57,7 +53,6 @@ class _SigninPageState extends State<SigninPage> {
 
             const SizedBox(height: 20),
 
-            // Champ Mot de passe avec validation
             TextFormField(
               controller: _passwordCtrl,
               obscureText: true,
@@ -65,7 +60,6 @@ class _SigninPageState extends State<SigninPage> {
                 labelText: "Mot de passe",
                 border: OutlineInputBorder(),
               ),
-              // Le validateur :
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Le mot de passe ne doit pas être vide";
@@ -76,12 +70,9 @@ class _SigninPageState extends State<SigninPage> {
 
             const SizedBox(height: 40),
 
-            // Bouton S'authentifier
             ElevatedButton(
               onPressed: () {
-                // 3. On vérifie si le formulaire est valide avant de passer
                 if (_formKey.currentState!.validate()) {
-                  // Si c'est bon, on change de page
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const LibraryPage()),
@@ -99,7 +90,6 @@ class _SigninPageState extends State<SigninPage> {
 
             const SizedBox(height: 15),
 
-            // Bouton Créer un compte (Pas de validation nécessaire ici)
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -123,7 +113,12 @@ class _SigninPageState extends State<SigninPage> {
               children: [
                 const Text("Mot de passe oublié ? "),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const ResetPasswordPage()),
+                    );
+                  },
                   child: const Text(
                     "Cliquez ici",
                     style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),

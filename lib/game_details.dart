@@ -11,7 +11,6 @@ class GameDetails extends StatefulWidget {
 }
 
 class _GameDetailsState extends State<GameDetails> {
-  // La variable d'état (State)
   int stock = 3000;
 
   @override
@@ -27,7 +26,6 @@ class _GameDetailsState extends State<GameDetails> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Image
             Container(
               height: 200,
               width: double.infinity,
@@ -41,7 +39,6 @@ class _GameDetailsState extends State<GameDetails> {
 
             const SizedBox(height: 20),
 
-            // Description
             const Text(
               "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
               style: TextStyle(fontSize: 16.0, color: Colors.black54),
@@ -50,7 +47,6 @@ class _GameDetailsState extends State<GameDetails> {
 
             const SizedBox(height: 30),
 
-            // Prix
             Text(
               "${widget.game.price} TND",
               style: const TextStyle(
@@ -60,7 +56,6 @@ class _GameDetailsState extends State<GameDetails> {
               ),
             ),
 
-            // Affichage du Stock
             Text(
               "Exemplaires disponibles : $stock",
               style: const TextStyle(
@@ -72,7 +67,6 @@ class _GameDetailsState extends State<GameDetails> {
 
             const Spacer(),
 
-            // Bouton Acheter
             SizedBox(
               width: 200,
               height: 50,

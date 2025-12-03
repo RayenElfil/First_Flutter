@@ -8,17 +8,14 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
-  // 1. La Clé globale qui permet de valider le formulaire
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  // 2. Les Contrôleurs pour récupérer le texte saisi
   final TextEditingController _usernameCtrl = TextEditingController();
   final TextEditingController _emailCtrl = TextEditingController();
   final TextEditingController _passwordCtrl = TextEditingController();
   final TextEditingController _yearCtrl = TextEditingController();
   final TextEditingController _addressCtrl = TextEditingController();
 
-  // Fonction pour nettoyer les contrôleurs quand la page est fermée (Bonne pratique)
   @override
   void dispose() {
     _usernameCtrl.dispose();
@@ -37,8 +34,8 @@ class _SignupPageState extends State<SignupPage> {
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
       ),
-      body: Form( // <--- Le Widget FORM englobe tout
-        key: _formKey, // On lie la clé ici
+      body: Form(
+        key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(20.0),
           children: [
@@ -49,9 +46,6 @@ class _SignupPageState extends State<SignupPage> {
             ),
             const SizedBox(height: 30),
 
-            // --- CHAMPS DE TEXTE AVEC VALIDATION ---
-
-            // Username
             TextFormField(
               controller: _usernameCtrl,
               decoration: const InputDecoration(
@@ -65,12 +59,11 @@ class _SignupPageState extends State<SignupPage> {
                 if (value.length < 5) {
                   return "Le username doit avoir au moins 5 caractères";
                 }
-                return null; // Null signifie "Pas d'erreur"
+                return null;
               },
             ),
             const SizedBox(height: 15),
 
-            // Email
             TextFormField(
               controller: _emailCtrl,
               keyboardType: TextInputType.emailAddress,
@@ -90,7 +83,6 @@ class _SignupPageState extends State<SignupPage> {
             ),
             const SizedBox(height: 15),
 
-            // Mot de passe
             TextFormField(
               controller: _passwordCtrl,
               obscureText: true,
@@ -107,7 +99,6 @@ class _SignupPageState extends State<SignupPage> {
             ),
             const SizedBox(height: 15),
 
-            // Année de naissance
             TextFormField(
               controller: _yearCtrl,
               keyboardType: TextInputType.number,
@@ -124,7 +115,6 @@ class _SignupPageState extends State<SignupPage> {
             ),
             const SizedBox(height: 15),
 
-            // Adresse
             TextFormField(
               controller: _addressCtrl,
               decoration: const InputDecoration(
@@ -141,15 +131,12 @@ class _SignupPageState extends State<SignupPage> {
 
             const SizedBox(height: 30),
 
-            // --- BOUTONS ---
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
                   onPressed: () {
-                    // 3. ON DÉCLENCHE LA VALIDATION ICI
                     if (_formKey.currentState!.validate()) {
-                      // Si tout est valide, on affiche le popup (Slide 13)
                       showDialog(
                         context: context,
                         builder: (context) {
@@ -185,7 +172,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(context); // Retour
+                    Navigator.pop(context);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
